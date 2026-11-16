@@ -18,6 +18,8 @@ services:
     environment:
       # Specify the port you bind to the outside for Kasm Workspaces.
       - KASM_PORT=443
+      # Set to `true` to enable the Kasm setup page, *first-run setup is always enabled*.
+      - KASM_SETUP=false
       # Optionally specify a DockerHub Username to pull private images. [OPTIONAL]
       - DOCKER_HUB_USERNAME=USER
       # Optionally specify a DockerHub password to pull private images. [OPTIONAL]
@@ -35,7 +37,7 @@ services:
       - /run/udev/data:/run/udev/data
     ports:
       # Kasm Installation wizard. (https)
-      - 3000:3000
+      - 127.0.0.1:3000:3000
       # Kasm Workspaces interface. (https)
       - 443:443
     stop_grace_period: "90s" # [OPTIONAL]
