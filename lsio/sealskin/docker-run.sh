@@ -12,6 +12,7 @@ docker run -d \
   -e PUID=${PUID:-1000} `# Run 'id [USER]' for the owner of the host volume directories to get the UID to use here.` \
   -e PGID=${PGID:-1000} `# Run 'id [USER]' for the owner of the host volume directories to get the GID to use here.` \
   -e TZ=${TZ:-Etc/UTC} `# specify a timezone to use, see this [list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List).` \
+  -e SEALSKIN_SESSION_ISOLATION=false `# Serve sessions on the web app's own origin, `true` gives each session its own subdomain which needs wildcard DNS and a certificate.` \
   -e HOST_URL=IP or subdomain.domain.com `# On initial setup this will be used to fill in the default admin configuration file in the `/config` directory, if unset the string HOST_URL will need to be replaced. [OPTIONAL]` \
   -p 8443:8443 `# HTTPS Sessions and API communication port.` \
   -p 8000:8000 `# HTTP fallback API port, only needed by the Chrome extension with a self-signed certificate. [OPTIONAL]` \
