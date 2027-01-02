@@ -21,7 +21,7 @@ docker run -d \
   -e USER_PASSWORD=password `# Optionally set a sudo password for `linuxserver.io`, the ssh user. If this or `USER_PASSWORD_FILE` are not set but `SUDO_ACCESS` is set to true, the user will have passwordless sudo access. [OPTIONAL]` \
   -e USER_PASSWORD_FILE=/path/to/file `# Optionally specify a file that contains the password. This setting supersedes the `USER_PASSWORD` option (works with docker secrets). [OPTIONAL]` \
   -e USER_NAME=linuxserver.io `# Optionally specify a user name (Default:`linuxserver.io`) [OPTIONAL]` \
-  -e LOG_STDOUT= `# Set to `true` to log to stdout instead of file. [OPTIONAL]` \
+  -e LOG_STDOUT=false `# Set to `true` to log to stdout instead of file. [OPTIONAL]` \
   -p 2222:2222 `# ssh port` \
   -v ${BASEDIR:-/srv/lsio}/openssh-server/config:/config `# Contains all relevant configuration files.` \
   --restart unless-stopped \

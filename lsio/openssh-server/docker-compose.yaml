@@ -38,7 +38,7 @@ services:
       # Optionally specify a user name (Default:`linuxserver.io`) [OPTIONAL]
       - USER_NAME=linuxserver.io
       # Set to `true` to log to stdout instead of file. [OPTIONAL]
-      - LOG_STDOUT=
+      - LOG_STDOUT=false
     volumes:
       # Contains all relevant configuration files.
       - ${BASEDIR:-/srv/lsio}/openssh-server/config:/config
